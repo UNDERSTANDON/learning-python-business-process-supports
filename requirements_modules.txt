@@ -1,0 +1,11 @@
+These are the required modules for the project:
+- numpy
+- pandas
+- matplotlib
+- scikit-learn
+- tensorflow
+- kaggle
+- kagglehub
+- seaborn
+- sklearn
+- pickle

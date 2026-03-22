@@ -22,18 +22,18 @@ The project uses a dataset containing sales information for mobiles and laptops,
 
 3. **Install required packages:**
    ```bash
-   pip install pandas numpy matplotlib kaggle kagglehub
+   pip install -r requirements_modules.txt
    ```
 
-4. **Download the dataset:**
-   - Download `mobiles-and-laptop-sales-data.zip` from Kaggle or the provided source.
+4. **Dataset:**
+   - The dataset `mobiles-and-laptop-sales-data.zip` is included in the repository.
    - Extract the contents to the project directory.
 
 ## Usage
 
 Run the scripts in the following sequence:
 
-1. **app.py** - Main application entry point
+1. **import_check.py** - Check if all of the modules are working correctly
 2. **clean_up_dataset.py** - Data cleaning and preprocessing
 3. **eda.py** - Exploratory Data Analysis
 4. **ml_training.py** - Machine learning model training
@@ -46,22 +46,31 @@ python script_name.py
 
 ## Project Structure
 
-- `app.py` - Main application script
+- `import_check.py` - Importation check
 - `clean_up_dataset.py` - Data cleaning utilities
 - `eda.py` - Exploratory data analysis
+- `import_check.py` - Module import verification
 - `ml_training.py` - Machine learning training pipeline
 - `model_evaluation.py` - Model performance evaluation
 - `launch.json` - VS Code launch configuration
+- `requirements_modules.txt` - List of required Python packages
+- `mobiles-and-laptop-sales-data.zip` - Dataset archive
 - `README.md` - Project documentation
 
 ## Requirements
 
 - Python 3.7+
-- pandas
-- numpy
-- matplotlib
-- kaggle
-- kagglehub
+- See `requirements_modules.txt` for the list of required packages:
+  - numpy
+  - pandas
+  - matplotlib
+  - scikit-learn
+  - tensorflow
+  - kaggle
+  - kagglehub
+  - seaborn
+  - sklearn
+  - pickle
 
 ## License
 
