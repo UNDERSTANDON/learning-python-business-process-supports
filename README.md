@@ -22,7 +22,7 @@ The project uses a dataset containing sales information for mobiles and laptops,
 
 3. **Install required packages:**
    ```bash
-   pip install -r requirements_modules.txt
+   pip install -r requirements.txt
    ```
 
 4. **Dataset:**
@@ -49,28 +49,25 @@ python script_name.py
 - `import_check.py` - Importation check
 - `clean_up_dataset.py` - Data cleaning utilities
 - `eda.py` - Exploratory data analysis
-- `import_check.py` - Module import verification
 - `ml_training.py` - Machine learning training pipeline
 - `model_evaluation.py` - Model performance evaluation
 - `launch.json` - VS Code launch configuration
-- `requirements_modules.txt` - List of required Python packages
+- `requirements.txt` - List of required Python packages
 - `mobiles-and-laptop-sales-data.zip` - Dataset archive
 - `README.md` - Project documentation
 
 ## Requirements
 
 - Python 3.7+
-- See `requirements_modules.txt` for the list of required packages:
+- See `requirements.txt` for the list of required packages:
   - numpy
   - pandas
   - matplotlib
   - scikit-learn
   - tensorflow
   - kaggle
-  - kagglehub
+  - kagglehub[pandas-datasets]
   - seaborn
-  - sklearn
-  - pickle
 
 ## License
 
