@@ -30,26 +30,29 @@ plt.ylabel('Frequency')
 plt.savefig('processing_time_histogram.png')
 plt.show()
 
-# Correlation Mapping
-# Convert RAM and ROM to numerical (GB)
-def to_gb(value):
-     if 'TB' in value:
-          return float(value.replace('TB', '')) * 1024
-     else:
-          return float(value.replace('GB', ''))
+# Datetime Period Heatmap
+# Convert Dispatch Date to datetime
+df['Dispatch Date'] = pd.to_datetime(df['Dispatch Date'])
 
-df['RAM_GB'] = df['RAM'].apply(to_gb)
-df['ROM_GB'] = df['ROM'].apply(to_gb)
+# Extract datetime features
+df['DayOfWeek'] = df['Dispatch Date'].dt.day_name()
+df['Month'] = df['Dispatch Date'].dt.month
 
-# Select relevant columns for correlation
-corr_cols = ['RAM_GB', 'ROM_GB', 'Price', 'Quantity Sold']
-corr_matrix = df[corr_cols].corr()
+# Create a pivot table: Days of Week vs Month, with Quantity Sold as values
+heatmap_data = df.pivot_table(values='Quantity Sold', index='DayOfWeek', columns='Month', aggfunc='sum')
+
+# Reorder days of week (Monday to Sunday)
+day_order = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+heatmap_data = heatmap_data.reindex([day for day in day_order if day in heatmap_data.index])
 
 # Generate heatmap
-plt.figure(figsize=(8, 6))
-sns.heatmap(corr_matrix, annot=True, cmap='coolwarm', vmin=-1, vmax=1)
-plt.title('Correlation Heatmap: Hardware Specs and Quantity Sold')
-plt.savefig('correlation_heatmap.png')
+plt.figure(figsize=(12, 6))
+sns.heatmap(heatmap_data, annot=True, cmap='YlGnBu', fmt='.0f', cbar_kws={'label': 'Total Quantity Sold'})
+plt.title('Quantity Sold Heatmap: Day of Week vs Month')
+plt.xlabel('Month')
+plt.ylabel('Day of Week')
+plt.tight_layout()
+plt.savefig('datetime_heatmap.png')
 plt.show()
 
 print("EDA completed. Plots saved as 'processing_time_by_region.png', 'processing_time_histogram.png', and 'correlation_heatmap.png'")
